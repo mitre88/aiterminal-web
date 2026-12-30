@@ -49,7 +49,7 @@ export default function TermsPage() {
               2. Description of Service
             </h2>
             <p className="text-[#888] leading-7">
-              AI Terminal is an SSH terminal emulator for iPhone and iPad that
+              AI Terminal is an SSH terminal emulator for iPhone that
               allows you to connect to SSH-enabled servers and computers over a
               network connection. The App is a tool — what you do with it is
               your responsibility.
@@ -176,10 +176,10 @@ export default function TermsPage() {
               <p className="text-[#E0E0E0]">
                 Email:{" "}
                 <a
-                  href="mailto:support@aiterminal.app"
+                  href="mailto:support@nextechia.com"
                   className="text-[#00FF41] hover:underline"
                 >
-                  support@aiterminal.app
+                  support@nextechia.com
                 </a>
               </p>
             </div>

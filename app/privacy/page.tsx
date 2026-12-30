@@ -248,19 +248,19 @@ export default function PrivacyPage() {
               <p className="text-[#E0E0E0]">
                 Email:{" "}
                 <a
-                  href="mailto:privacy@aiterminal.app"
+                  href="mailto:support@nextechia.com"
                   className="text-[#00FF41] hover:underline"
                 >
-                  privacy@aiterminal.app
+                  support@nextechia.com
                 </a>
               </p>
               <p className="text-[#888] text-sm mt-2">
                 Website:{" "}
                 <a
-                  href="https://aiterminal.app"
+                  href="https://aiterminal-web.vercel.app"
                   className="text-[#00FF41] hover:underline"
                 >
-                  https://aiterminal.app
+                  https://aiterminal-web.vercel.app
                 </a>
               </p>
             </div>

@@ -51,7 +51,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "What iOS version is required?",
-    answer: "AI Terminal requires iOS 17.0 or later.",
+    answer: "AI Terminal requires an iPhone with iOS 26 or later.",
   },
 ];
 
@@ -286,10 +286,10 @@ export default function SupportPage() {
           <p className="mt-6 text-[#555] text-sm">
             Or email us directly at{" "}
             <a
-              href="mailto:support@aiterminal.app"
+              href="mailto:support@nextechia.com"
               className="text-[#00FF41] hover:underline"
             >
-              support@aiterminal.app
+              support@nextechia.com
             </a>
           </p>
         </section>

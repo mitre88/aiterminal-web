@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     title: "AI Terminal — SSH Terminal for iPhone",
     description:
       "Connect to your Mac from your pocket. Full SSH terminal emulator with ANSI colors, QR scanner, command snippets, and zero data collection.",
-    url: "https://aiterminal.app",
+    url: "https://aiterminal-web.vercel.app",
     siteName: "AI Terminal",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "AI Terminal — SSH Terminal for iPhone",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "AI Terminal — SSH Terminal for iPhone",
     description:
       "Connect to your Mac from your pocket. Full SSH terminal with ANSI colors, QR scanner, zero data collection.",
-    images: ["/og-image.png"],
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -54,10 +54,10 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://aiterminal.app",
+    canonical: "https://aiterminal-web.vercel.app",
   },
   other: {
-    "apple-itunes-app": "app-id=0000000000",
+    "apple-itunes-app": "app-id=6761797255",
   },
 };
 
@@ -67,20 +67,20 @@ const structuredData = {
   name: "AI Terminal",
   description:
     "AI Terminal is a powerful SSH terminal app for iPhone. Connect to your Mac from your pocket with full ANSI color support, QR code scanner, command snippets, and zero data collection.",
-  operatingSystem: "iOS 17.0+",
+  operatingSystem: "iOS 26.0+",
   applicationCategory: "UtilitiesApplication",
   applicationSubCategory: "Developer Tools",
   offers: {
     "@type": "Offer",
-    price: "0",
+    price: "3.99",
     priceCurrency: "USD",
   },
   author: {
     "@type": "Organization",
     name: "AI Terminal",
-    url: "https://aiterminal.app",
+    url: "https://aiterminal-web.vercel.app",
   },
-  screenshot: "https://aiterminal.app/og-image.png",
+  screenshot: "https://aiterminal-web.vercel.app/opengraph-image",
 };
 
 export default function RootLayout({

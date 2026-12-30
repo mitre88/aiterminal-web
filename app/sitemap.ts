@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://aiterminal.app";
+  const baseUrl = "https://aiterminal-web.vercel.app";
 
   return [
     {

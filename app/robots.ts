@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://aiterminal.app/sitemap.xml",
+    sitemap: "https://aiterminal-web.vercel.app/sitemap.xml",
   };
 }

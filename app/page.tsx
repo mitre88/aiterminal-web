@@ -274,7 +274,7 @@ function Nav() {
           </Link>
         </div>
         <a
-          href="#"
+          href="https://apps.apple.com/app/id6761797255"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[rgba(0,255,65,0.4)] text-[#00FF41] text-sm font-semibold hover:bg-[rgba(0,255,65,0.1)] transition-all"
         >
           App Store
@@ -335,7 +335,7 @@ function HeroSection() {
 
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start">
             <a
-              href="#"
+              href="https://apps.apple.com/app/id6761797255"
               className="inline-flex items-center gap-3 px-6 py-3 rounded-lg border border-[rgba(0,255,65,0.5)] bg-[rgba(0,255,65,0.08)] text-[#00FF41] font-bold hover:bg-[rgba(0,255,65,0.15)] hover:border-[rgba(0,255,65,0.8)] transition-all shadow-[0_0_20px_rgba(0,255,65,0.2)] hover:shadow-[0_0_30px_rgba(0,255,65,0.4)]"
             >
               <Image
@@ -346,7 +346,7 @@ function HeroSection() {
                 priority
               />
             </a>
-            <span className="text-[#555] text-sm">Free — iOS 17+</span>
+            <span className="text-[#555] text-sm">$3.99 — iPhone, iOS 26+</span>
           </div>
 
           {/* Stats row */}
@@ -654,7 +654,7 @@ function CTASection() {
         <TerminalWindow
           title="download.sh"
           lines={[
-            { prompt: "$", cmd: "open 'https://apps.apple.com/app/aiterminal'" },
+            { prompt: "$", cmd: "open 'https://apps.apple.com/app/id6761797255'" },
             { output: "Opening App Store...", color: "green" },
             { output: "Installing AI Terminal...", color: "dim" },
             { output: "[####################] 100%", color: "green" },
@@ -664,7 +664,7 @@ function CTASection() {
 
         <div className="mt-10">
           <a
-            href="#"
+            href="https://apps.apple.com/app/id6761797255"
             className="inline-flex items-center gap-3 px-8 py-4 rounded-xl border border-[rgba(0,255,65,0.6)] bg-[rgba(0,255,65,0.08)] text-[#00FF41] font-bold text-lg hover:bg-[rgba(0,255,65,0.15)] hover:border-[rgba(0,255,65,0.9)] transition-all shadow-[0_0_30px_rgba(0,255,65,0.2)] hover:shadow-[0_0_50px_rgba(0,255,65,0.4)]"
           >
             <Image
@@ -675,7 +675,7 @@ function CTASection() {
             />
           </a>
           <p className="text-[#444] text-sm font-mono mt-4">
-            Free — iOS 17.0+ — iPhone &amp; iPad
+            $3.99 in the U.S., price varies by country — iPhone, iOS 26 or later
           </p>
         </div>
       </div>
@@ -711,7 +711,7 @@ function Footer() {
               support
             </Link>
             <a
-              href="mailto:support@aiterminal.app"
+              href="mailto:support@nextechia.com"
               className="hover:text-[#00FF41] transition-colors"
             >
               contact

@@ -24,7 +24,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="mt-3 text-[#555] text-sm">
-            Last Updated: April 7, 2026
+            Last Updated: December 30, 2026
           </p>
           <div className="mt-6 p-4 rounded-xl border border-[rgba(0,255,65,0.4)] bg-[rgba(0,255,65,0.05)]">
             <p className="text-[#00FF41] font-bold text-lg">
@@ -87,15 +87,17 @@ export default function PrivacyPage() {
               2. SSH Credentials and Connection Data
             </h2>
             <p className="text-[#888] leading-7 mb-4">
-              SSH host addresses, port numbers, and usernames that you save in
-              AI Terminal are stored locally on your device using{" "}
+              SSH host addresses, port numbers, usernames, and saved server or
+              certificate fingerprints that you keep in AI Terminal are stored
+              locally on your device using{" "}
               <strong className="text-[#E0E0E0]">SwiftData</strong> — Apple&apos;s
-              local database framework. This data never leaves your device and is
-              never transmitted to our servers (again, we have no servers).
+              local database framework — or local app storage. This data never
+              leaves your device and is never transmitted to our servers (again,
+              we have no servers).
             </p>
             <p className="text-[#888] leading-7">
-              SSH passwords and authentication keys, if you choose to save them,
-              are stored in{" "}
+              SSH passwords, Ed25519 private keys generated on your iPhone, and
+              Mac Mirror pairing tokens are stored in{" "}
               <strong className="text-[#E0E0E0]">Apple&apos;s Keychain</strong> —
               the most secure storage available on iOS, protected by your
               device&apos;s hardware security and Face ID / Touch ID.
@@ -147,8 +149,9 @@ export default function PrivacyPage() {
               5. Keychain Usage
             </h2>
             <p className="text-[#888] leading-7">
-              If you choose to save SSH passwords within the app, they are stored
-              exclusively in{" "}
+              If you save SSH passwords, generate an Ed25519 SSH key pair on
+              your iPhone, or pair with Mac Mirror, the resulting passwords,
+              private keys, and pairing tokens are stored exclusively in{" "}
               <strong className="text-[#E0E0E0]">Apple&apos;s iOS Keychain</strong>.
               The Keychain is encrypted at the hardware level, protected by your
               device passcode, and optionally by Face ID or Touch ID. Apple
@@ -173,21 +176,30 @@ export default function PrivacyPage() {
                 </h3>
                 <p className="text-[#888] text-sm">
                   Used exclusively for the QR Code scanner feature, which allows
-                  you to quickly connect to a saved SSH host by scanning a QR
-                  code on your Mac. Camera access is never used to take photos,
-                  record video, or capture any imagery beyond decoding QR codes.
+                  you to configure an SSH host or pair with Mac Mirror by
+                  scanning a QR code displayed on your Mac. Camera access is
+                  never used to take photos, record video, or capture any
+                  imagery beyond decoding QR codes.
                 </p>
               </div>
               <div className="p-4 rounded-lg border border-[rgba(0,255,65,0.15)] bg-[rgba(0,255,65,0.02)]">
                 <h3 className="text-[#E0E0E0] font-semibold mb-1">
-                  Network Access
+                  Network Access &amp; Local Network
                 </h3>
                 <p className="text-[#888] text-sm">
-                  Used exclusively to establish SSH connections to the specific
-                  host addresses that you manually configure. The app does not
-                  make any network connections to AI Terminal servers, analytics
-                  endpoints, or any destinations other than the SSH host you
-                  specify.
+                  Used solely for: (1) SSH connections to the host addresses you
+                  configure; (2) Mac Mirror sessions over your local network via
+                  WebSocket (<code className="text-[#E0E0E0]">wss://</code> with
+                  the companion&apos;s SHA-256 certificate fingerprint pinned
+                  from the pairing QR, or <code className="text-[#E0E0E0]">ws://</code>{" "}
+                  with an explicit insecure-transport warning for legacy setups);
+                  and (3) a temporary, single-session local HTTP server bound to
+                  your Wi-Fi interface that serves the bundled{" "}
+                  <code className="text-[#E0E0E0]">install.sh</code> companion
+                  installer at a one-time token path with SHA-256 verification
+                  when you open the Mac Mirror installer screen. The app never
+                  connects to AI Terminal cloud servers, analytics endpoints, or
+                  tracking services.
                 </p>
               </div>
             </div>

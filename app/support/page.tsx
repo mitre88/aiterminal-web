@@ -17,7 +17,7 @@ const FAQ_ITEMS = [
   {
     question: "How do I use the QR code feature?",
     answer:
-      "On your Mac, open the connection sharing feature in your terminal (or use the AI Terminal companion script). This generates a QR code encoding your host's IP, port, and username. In AI Terminal on your iPhone, tap the QR scan button and point the camera at the QR code. The connection fills in automatically.",
+      "You can scan a QR code either to fill in an SSH connection or to pair with Mac Mirror over your local network. When you open Mac Mirror setup in AI Terminal, the app can serve the companion installer script briefly over your local Wi-Fi with a one-time token and SHA-256 check, then pair via QR using a pinned certificate fingerprint.",
   },
   {
     question: "My connection keeps timing out. What do I do?",
@@ -47,7 +47,7 @@ const FAQ_ITEMS = [
   {
     question: "Does AI Terminal support SSH key authentication?",
     answer:
-      "Password authentication is currently supported. SSH key authentication support is planned for a future update. Key material, when added, will be stored securely in the iOS Keychain.",
+      "Yes. Starting with version 1.2, you can generate an Ed25519 SSH key pair directly on your iPhone, copy the public key to your server, and sign in without a password. The private key stays securely in the iOS Keychain.",
   },
   {
     question: "What iOS version is required?",
@@ -218,8 +218,8 @@ export default function SupportPage() {
         {/* Quick info */}
         <div className="grid sm:grid-cols-3 gap-4 mb-16">
           {[
-            { label: "Version", value: "1.0.0" },
-            { label: "Min iOS", value: "17.0+" },
+            { label: "Version", value: "1.2" },
+            { label: "Min iOS", value: "26.0+" },
             { label: "Response time", value: "24-48h" },
           ].map((item, i) => (
             <div

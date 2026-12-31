@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 
 const FAQ_ITEMS = [
@@ -17,7 +17,7 @@ const FAQ_ITEMS = [
   {
     question: "How do I use the QR code feature?",
     answer:
-      "You can scan a QR code either to fill in an SSH connection or to pair with Mac Mirror over your local network. When you open Mac Mirror setup in AI Terminal, the app can serve the companion installer script briefly over your local Wi-Fi with a one-time token and SHA-256 check, then pair via QR using a pinned certificate fingerprint.",
+      "You can scan a QR code either to fill in an SSH connection or to pair with Mac Mirror over your local network. In Mac Mirror setup, copy the local setup command from AI Terminal and paste it into Terminal.app on your Mac — the app briefly serves the bundled installer script over local Wi-Fi with a one-time token and SHA-256 check. When the Companion starts, paste its aiterminal-ws:// pairing link into AI Terminal (or scan the QR code if a QR generator is installed on your Mac). TLS pairings pin the Companion certificate fingerprint before sending the single-use token.",
   },
   {
     question: "My connection keeps timing out. What do I do?",
@@ -37,12 +37,12 @@ const FAQ_ITEMS = [
   {
     question: "How do I change the terminal theme?",
     answer:
-      "Tap the Settings tab (gear icon) in AI Terminal. Under Appearance, you can select from Hacker Green, Amber, Ocean Blue, or Classic White themes. Changes apply instantly.",
+      "Tap the Settings tab (gear icon) in AI Terminal. Under Appearance, you can choose from 11 color themes: Classic, Amber, Matrix, Dracula, Solarized, Nord, Catppuccin, One Dark, Monokai, Tokyo Night, and Gruvbox. Changes apply instantly.",
   },
   {
     question: "How do I add command snippets?",
     answer:
-      "In the terminal view, tap the snippet button (the {} icon in the toolbar). From there you can add new snippets with a name and command. Tap any saved snippet to insert it instantly into the command line.",
+      "In the terminal view, tap the navigation title menu and choose Snippets (bookmark icon). On an open iPhone Duo, you can also browse snippets in the side panel beside the terminal. Add new snippets with a name and command, and tap any saved snippet to insert it into the command bar so you can review or edit it before sending.",
   },
   {
     question: "Does AI Terminal support SSH key authentication?",
@@ -110,88 +110,45 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   );
 }
 
-function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    setLoading(false);
-    setSubmitted(true);
-  };
-
-  if (submitted) {
-    return (
-      <div className="p-8 rounded-xl border border-[rgba(0,255,65,0.3)] bg-[rgba(0,255,65,0.05)] text-center">
-        <p className="text-[#00FF41] font-bold text-2xl mb-2">[OK]</p>
-        <p className="text-[#E0E0E0] font-semibold mb-2">Message sent successfully</p>
-        <p className="text-[#888] text-sm">
-          We will respond within 24-48 hours at the email you provided.
-        </p>
-        <button
-          onClick={() => setSubmitted(false)}
-          className="mt-6 text-sm text-[#00FF41] hover:underline"
-        >
-          Send another message
-        </button>
-      </div>
-    );
-  }
-
-  const inputClass =
-    "mt-2 block w-full rounded-lg border border-[rgba(0,255,65,0.2)] bg-[rgba(0,255,65,0.03)] px-4 py-3 text-[#E0E0E0] placeholder-[#444] font-mono text-sm focus:border-[rgba(0,255,65,0.6)] focus:outline-none focus:ring-1 focus:ring-[rgba(0,255,65,0.3)]";
+function ContactSupport() {
+  const topics = [
+    { label: "Connection issues", subject: "AI Terminal 1.2 — Connection issue" },
+    { label: "Bug report", subject: "AI Terminal 1.2 — Bug report" },
+    { label: "Feature request", subject: "AI Terminal 1.2 — Feature request" },
+    { label: "Privacy question", subject: "AI Terminal 1.2 — Privacy question" },
+  ];
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div>
-        <label htmlFor="email" className="block text-sm text-[#888]">
-          Email address
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          placeholder="you@example.com"
-          className={inputClass}
-        />
+    <div className="p-6 sm:p-8 rounded-xl border border-[rgba(0,255,65,0.25)] bg-[rgba(0,255,65,0.03)] space-y-5">
+      <p className="text-[#888] text-sm leading-6">
+        Because AI Terminal does not run backend servers or collect form data,
+        support requests are handled directly by email. Clicking a link below
+        opens your default email app — no message is submitted on this website.
+      </p>
+      <div className="flex flex-wrap gap-3">
+        {topics.map((topic) => (
+          <a
+            key={topic.label}
+            href={`mailto:support@nextechia.com?subject=${encodeURIComponent(topic.subject)}`}
+            className="inline-flex items-center px-4 py-2 rounded-lg border border-[rgba(0,255,65,0.35)] bg-[rgba(0,255,65,0.06)] text-[#00FF41] text-sm hover:bg-[rgba(0,255,65,0.14)] transition-colors"
+          >
+            {topic.label} &rarr;
+          </a>
+        ))}
       </div>
-      <div>
-        <label htmlFor="subject" className="block text-sm text-[#888]">
-          Topic
-        </label>
-        <select id="subject" name="subject" required className={inputClass}>
-          <option value="">Select a topic</option>
-          <option value="connection">Connection issues</option>
-          <option value="feature">Feature request</option>
-          <option value="bug">Bug report</option>
-          <option value="privacy">Privacy question</option>
-          <option value="other">Other</option>
-        </select>
+      <div className="pt-2 border-t border-[rgba(0,255,65,0.12)]">
+        <a
+          href="mailto:support@nextechia.com"
+          className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-[rgba(0,255,65,0.5)] bg-[rgba(0,255,65,0.08)] text-[#00FF41] font-bold hover:bg-[rgba(0,255,65,0.15)] transition-all"
+        >
+          &gt; Email support@nextechia.com
+        </a>
+        <p className="mt-3 text-[#555] text-xs">
+          Include your iOS version, macOS/Linux version, and whether you are
+          connecting over SSH or Mac Mirror (never send passwords or private keys).
+        </p>
       </div>
-      <div>
-        <label htmlFor="message" className="block text-sm text-[#888]">
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={5}
-          placeholder="Describe your issue in detail, including your iOS version and Mac OS version..."
-          className={`${inputClass} resize-none`}
-        />
-      </div>
-      <button
-        type="submit"
-        disabled={loading}
-        className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-[rgba(0,255,65,0.5)] bg-[rgba(0,255,65,0.08)] text-[#00FF41] font-bold hover:bg-[rgba(0,255,65,0.15)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {loading ? "Sending..." : "> Send message"}
-      </button>
-    </form>
+    </div>
   );
 }
 
@@ -280,18 +237,9 @@ export default function SupportPage() {
             Contact Us
           </h2>
           <p className="text-[#555] text-sm mb-8">
-            Did not find your answer? Send us a message.
+            Did not find your answer? Email our support team directly.
           </p>
-          <ContactForm />
-          <p className="mt-6 text-[#555] text-sm">
-            Or email us directly at{" "}
-            <a
-              href="mailto:support@nextechia.com"
-              className="text-[#00FF41] hover:underline"
-            >
-              support@nextechia.com
-            </a>
-          </p>
+          <ContactSupport />
         </section>
 
         {/* Footer */}

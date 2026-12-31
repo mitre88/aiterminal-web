@@ -99,8 +99,9 @@ export default function PrivacyPage() {
               SSH passwords, Ed25519 private keys generated on your iPhone, and
               Mac Mirror pairing tokens are stored in{" "}
               <strong className="text-[#E0E0E0]">Apple&apos;s Keychain</strong> —
-              the most secure storage available on iOS, protected by your
-              device&apos;s hardware security and Face ID / Touch ID.
+              hardware-encrypted on-device storage protected by your device
+              passcode and unlock state. AI Terminal does not enforce a separate
+              in-app Face ID or Touch ID prompt.
             </p>
           </section>
 
@@ -153,10 +154,11 @@ export default function PrivacyPage() {
               your iPhone, or pair with Mac Mirror, the resulting passwords,
               private keys, and pairing tokens are stored exclusively in{" "}
               <strong className="text-[#E0E0E0]">Apple&apos;s iOS Keychain</strong>.
-              The Keychain is encrypted at the hardware level, protected by your
-              device passcode, and optionally by Face ID or Touch ID. Apple
-              ensures that Keychain data can only be accessed by the app that
-              stored it and is not included in unencrypted backups.
+              The Keychain is encrypted at the hardware level and tied to your
+              device&apos;s passcode and unlock state (AI Terminal does not add
+              an in-app biometric gate). Apple ensures that Keychain data can
+              only be accessed by the app that stored it and is not included in
+              unencrypted backups.
             </p>
           </section>
 
@@ -191,7 +193,8 @@ export default function PrivacyPage() {
                   configure; (2) Mac Mirror sessions over your local network via
                   WebSocket (<code className="text-[#E0E0E0]">wss://</code> with
                   the companion&apos;s SHA-256 certificate fingerprint pinned
-                  from the pairing QR, or <code className="text-[#E0E0E0]">ws://</code>{" "}
+                  from the pairing link or QR code, or{" "}
+                  <code className="text-[#E0E0E0]">ws://</code>{" "}
                   with an explicit insecure-transport warning for legacy setups);
                   and (3) a temporary, single-session local HTTP server bound to
                   your Wi-Fi interface that serves the bundled{" "}
@@ -226,10 +229,9 @@ export default function PrivacyPage() {
             </h2>
             <p className="text-[#888] leading-7">
               Because all data is stored locally on your device, the security of
-              your data is primarily determined by your device&apos;s security
-              settings — passcode, Face ID, and device encryption. We strongly
-              recommend enabling a strong device passcode and Face ID / Touch ID
-              to protect the data stored by AI Terminal.
+              your data depends on your device&apos;s lock and encryption
+              settings. We recommend using a strong device passcode to protect
+              the local data and Keychain items stored by AI Terminal.
             </p>
           </section>
 

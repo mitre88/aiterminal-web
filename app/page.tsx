@@ -108,15 +108,15 @@ function TermyMascot({ size = 120 }: { size?: number }) {
 // PHONE MOCKUP FRAME
 // ============================================================
 
-function PhoneMockup({ children, theme = "green" }: { children: React.ReactNode; theme?: string }) {
+function PhoneMockup({ children, theme = "classic" }: { children: React.ReactNode; theme?: string }) {
   const borderColor =
-    theme === "green"
-      ? "#00FF41"
+    theme === "classic"
+      ? "#33FF33"
       : theme === "amber"
       ? "#FFB000"
-      : theme === "blue"
-      ? "#00BFFF"
-      : "#E0E0E0";
+      : theme === "nord"
+      ? "#88C0D0"
+      : "#BD93F9";
 
   return (
     <div
@@ -147,12 +147,12 @@ function PhoneMockup({ children, theme = "green" }: { children: React.ReactNode;
 // SCREENSHOT PLACEHOLDERS
 // ============================================================
 
-function TerminalScreenshot({ theme }: { theme: "green" | "amber" | "blue" | "white" }) {
+function TerminalScreenshot({ theme }: { theme: "classic" | "amber" | "nord" | "dracula" }) {
   const colors = {
-    green: { accent: "#00FF41", bg: "#0A0A0A", dim: "#006B1B" },
-    amber: { accent: "#FFB000", bg: "#0A0800", dim: "#664700" },
-    blue: { accent: "#00BFFF", bg: "#000A0A", dim: "#004D66" },
-    white: { accent: "#E0E0E0", bg: "#111", dim: "#555" },
+    classic: { accent: "#33FF33", bg: "#0D0D0D", dim: "#4F7A4F" },
+    amber: { accent: "#FFB000", bg: "#0A0800", dim: "#8A6210" },
+    nord: { accent: "#88C0D0", bg: "#2E3440", dim: "#7A8CA0" },
+    dracula: { accent: "#BD93F9", bg: "#282A36", dim: "#8075A8" },
   };
   const c = colors[theme];
 
@@ -162,7 +162,7 @@ function TerminalScreenshot({ theme }: { theme: "green" | "amber" | "blue" | "wh
       style={{ background: c.bg, color: c.accent }}
     >
       <div style={{ color: c.dim }} className="mb-2 text-[10px]">
-        AI Terminal v1.0 — Connected
+        AI Terminal v1.2 — Connected
       </div>
       <div>
         <span style={{ color: c.accent }}>user@mac</span>
@@ -182,18 +182,21 @@ function TerminalScreenshot({ theme }: { theme: "green" | "amber" | "blue" | "wh
       <div className="mt-2">
         <span style={{ color: c.accent }}>user@mac</span>
         <span className="text-[#888]">:~$ </span>
-        <span>htop</span>
+        <span>df -h /</span>
       </div>
       <div
-        className="mt-1 p-1 rounded text-[9px]"
+        className="mt-1 p-1.5 rounded text-[9px] space-y-0.5"
         style={{ border: `1px solid ${c.dim}` }}
       >
-        <div style={{ color: c.accent }}>CPU [||||||||  80%]</div>
-        <div style={{ color: c.accent }}>MEM [|||||     52%]</div>
-        <div style={{ color: c.dim }}>PID  NAME</div>
-        <div>1234 node</div>
-        <div>5678 python3</div>
+        <div style={{ color: c.dim }}>Size   Used   Avail  Use%</div>
+        <div style={{ color: c.accent }}>460Gi  218Gi  242Gi   48%</div>
       </div>
+      <div className="mt-2">
+        <span style={{ color: c.accent }}>user@mac</span>
+        <span className="text-[#888]">:~$ </span>
+        <span>git status --short</span>
+      </div>
+      <div style={{ color: c.dim }}>M  README.md</div>
       <div className="mt-2">
         <span style={{ color: c.accent }}>user@mac</span>
         <span className="text-[#888]">:~$ </span>
@@ -210,33 +213,33 @@ function TerminalScreenshot({ theme }: { theme: "green" | "amber" | "blue" | "wh
 const FEATURES = [
   {
     icon: "//",
-    title: "Full SSH Terminal",
-    desc: "Complete terminal emulator with ANSI color support. Run any command, just like sitting at your Mac.",
+    title: "Shell Terminal & Ed25519 Keys",
+    desc: "ANSI color shell terminal for SSH passwords or on-device Ed25519 keys. Designed for shell commands; full-screen tools like vim or top may display incorrectly.",
   },
   {
-    icon: "QR",
-    title: "QR Code Scanner",
-    desc: "Scan a QR code on your Mac to instantly connect. No typing IP addresses. Just scan and go.",
+    icon: "LAN",
+    title: "Mac Mirror & Pairing Links",
+    desc: "Run the bundled Mac Companion over local Wi-Fi (Python 3 required), paste its aiterminal-ws:// link, or scan its QR code when available.",
   },
   {
-    icon: "{}",
+    icon: "BM",
     title: "Command Snippets",
-    desc: "Save frequently-used commands as snippets. One tap to run your most common workflows.",
+    desc: "Save frequent commands as snippets. Tap any snippet to place it in the command bar so you can edit paths or flags before sending.",
   },
   {
     icon: "T_",
-    title: "Multiple Themes",
-    desc: "Hacker green, amber, blue, or white. Customize your terminal to match your vibe.",
+    title: "11 Color Themes",
+    desc: "Classic, Amber, Matrix, Dracula, Solarized, Nord, Catppuccin, One Dark, Monokai, Tokyo Night, and Gruvbox.",
   },
   {
-    icon: "><",
-    title: "Pinch to Zoom",
-    desc: "Adjust font size on the fly with a pinch gesture. Comfortable reading on any iPhone.",
+    icon: "DUO",
+    title: "iPhone & iPhone Duo",
+    desc: "Adjustable font size with pinch gestures. On an open iPhone Duo, saved hosts and snippets appear in a side panel beside the terminal.",
   },
   {
     icon: "0x",
     title: "Zero Data Collection",
-    desc: "No accounts. No cloud sync. No analytics. Your SSH keys and connections never leave your device.",
+    desc: "No accounts. No cloud sync. No analytics. Passwords, Ed25519 keys, and host fingerprints stay in iOS Keychain and SwiftData on your device.",
   },
 ];
 
@@ -440,20 +443,6 @@ function FeaturesSection() {
             </div>
           ))}
         </div>
-
-        {/* Ad placeholder */}
-        <div className="mt-16 mx-auto max-w-3xl">
-          {/* Google AdSense: replace with your ad code */}
-          <div
-            className="w-full h-24 rounded-lg border border-dashed border-[rgba(0,255,65,0.15)] bg-[rgba(0,255,65,0.02)] flex items-center justify-center"
-            aria-label="Advertisement"
-          >
-            <p className="text-[#333] text-xs font-mono">
-              {/* Google AdSense: replace with your ad code */}
-              [advertisement placeholder — 728x90]
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -464,13 +453,13 @@ function FeaturesSection() {
 // ============================================================
 
 function ScreenshotsSection() {
-  const themes: ("green" | "amber" | "blue" | "white")[] = [
-    "green",
+  const themes: ("classic" | "amber" | "nord" | "dracula")[] = [
+    "classic",
     "amber",
-    "blue",
-    "white",
+    "nord",
+    "dracula",
   ];
-  const themeNames = ["Hacker Green", "Amber", "Ocean Blue", "Classic White"];
+  const themeNames = ["Classic", "Amber", "Nord", "Dracula"];
 
   return (
     <section
@@ -487,8 +476,9 @@ function ScreenshotsSection() {
             <span className="text-[#00FF41]">your style.</span>
           </h2>
           <p className="text-[#666] mt-4 max-w-xl mx-auto">
-            Choose from 4 carefully crafted color themes. Every detail designed
-            for hours of comfortable use.
+            Choose from 11 color themes — Classic, Amber, Matrix, Dracula,
+            Solarized, Nord, Catppuccin, One Dark, Monokai, Tokyo Night, and
+            Gruvbox.
           </p>
         </div>
 
@@ -548,21 +538,21 @@ function TermySection() {
               Meet <span className="text-[#00FF41]">Termy</span>
             </h2>
             <p className="text-[#888] leading-relaxed mb-4">
-              Termy is your kawaii voxel robot companion — a pixel-art terminal
-              character always ready to help you connect, debug, and command your
-              Mac from anywhere.
+              Termy is your 3D CRT monitor guide inside AI Terminal — showing
+              whether your session is idle, connecting, connected, or ran into
+              an error.
             </p>
             <p className="text-[#888] leading-relaxed mb-4">
-              Watch Termy&apos;s antenna blink when connecting, celebrate with
-              you when scripts succeed, and offer encouragement when commands
-              fail. Your terminal has never had a better co-pilot.
+              Tilt or tap Termy on the onboarding and empty-state screens, and
+              spot connection state changes at a glance while working on iPhone
+              or iPhone Duo.
             </p>
             <div className="space-y-3 mt-6">
               {[
-                { state: "idle", desc: "Waiting patiently for your commands" },
-                { state: "happy", desc: "Command executed successfully!" },
-                { state: "thinking", desc: "Processing... give me a second" },
-                { state: "excited", desc: "New connection established!" },
+                { state: "idle", desc: "Waiting for your next connection" },
+                { state: "executing", desc: "Connecting or reconnecting to a host" },
+                { state: "connected", desc: "Session active and ready" },
+                { state: "disconnected", desc: "Session closed or connection failed" },
               ].map((mood, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[#00FF41] opacity-60" />
